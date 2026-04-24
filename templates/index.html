@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI-CDSS Advanced</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🩺 AI-CDSS</div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#predict">Predict</a>
+        <a href="#about">About</a>
+        <a href="#disclaimer">Disclaimer</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>AI-Based Clinical Decision Support System</h1>
+        <p>A smart healthcare assistant for early symptom analysis, disease prediction, and basic medical guidance.</p>
+
+        <div class="hero-buttons">
+            <a href="#predict" class="btn primary">Start Prediction</a>
+            <a href="#about" class="btn secondary">How It Works</a>
+        </div>
+
+        <div class="stats">
+            <div><b>5+</b><br>Diseases</div>
+            <div><b>AI</b><br>Prediction</div>
+            <div><b>24/7</b><br>Accessible</div>
+        </div>
+    </div>
+
+    <div class="hero-graphic">
+        <div class="circle">🧠</div>
+        <div class="circle">❤️</div>
+        <div class="circle">🫁</div>
+        <div class="main-icon">⚕️</div>
+    </div>
+</section>
+
+<section class="features">
+    <div>🤖 <b>AI Powered</b><br>Symptom-based analysis</div>
+    <div>📋 <b>Guidance</b><br>Basic treatment support</div>
+    <div>🔒 <b>Private</b><br>No data stored</div>
+    <div>⚡ <b>Fast</b><br>Instant prediction</div>
+</section>
+
+<section class="predict-card" id="predict">
+    <div class="left-panel">
+        <h2>Enter Your Symptoms</h2>
+        <p>Type symptoms like fever, cough, chills, fatigue, headache, nausea, thirst, runny nose.</p>
+
+        <form method="POST">
+            <textarea name="symptoms" placeholder="Example: fever, cough, body ache..." required>{{ symptoms }}</textarea>
+            <button type="submit">🔍 Analyze Symptoms</button>
+        </form>
+    </div>
+
+    <div class="right-panel">
+        <h3>Supported Conditions</h3>
+        <span>Flu</span>
+        <span>Malaria</span>
+        <span>Diabetes</span>
+        <span>Common Cold</span>
+        <span>Migraine</span>
+    </div>
+</section>
+
+{% if result %}
+<section class="result-card">
+    <h2>📊 Prediction Result</h2>
+
+    <div class="result-grid">
+        <div class="disease-box">
+            <p>Predicted Disease</p>
+            <h1>{{ result.name }}</h1>
+            <span class="severity">Severity: {{ result.severity }}</span>
+
+            <div class="progress">
+                <div style="width: {{ result.confidence }}%;"></div>
+            </div>
+            <p><b>Confidence:</b> {{ result.confidence }}%</p>
+        </div>
+
+        <div class="info-box">
+            <h3>About This Disease</h3>
+            <p>{{ result.description }}</p>
+        </div>
+    </div>
+
+    <div class="treatment">
+        <h3>💊 Recommended Medical Guidance</h3>
+        <p>{{ result.treatment }}</p>
+    </div>
+
+    <h3 class="prec-title">🛡️ Precautions</h3>
+    <div class="precautions">
+        {% for item in result.precautions %}
+        <div>{{ item }}</div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="about" id="about">
+    <h2>How This System Works</h2>
+    <div class="steps">
+        <div>1️⃣<br><b>User enters symptoms</b></div>
+        <div>2️⃣<br><b>System analyzes keywords</b></div>
+        <div>3️⃣<br><b>Disease is predicted</b></div>
+        <div>4️⃣<br><b>Guidance is displayed</b></div>
+    </div>
+</section>
+
+<section class="disclaimer" id="disclaimer">
+    ⚠️ This project is for educational purpose only. It is not a replacement for professional diagnosis, medical tests, or doctor consultation.
+</section>
+
+<footer>
+    © 2026 AI-CDSS Project | Healthcare + AI + Flask
+</footer>
+
+</body>
+</html>
+
